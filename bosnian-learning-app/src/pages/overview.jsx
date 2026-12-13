@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import lessons from '../data/lessons';
+import { API_URL } from '../config'; 
 
 function Overview() {
     const [progress, setProgress] = useState([]);
@@ -10,7 +11,7 @@ function Overview() {
     useEffect(() => {
         async function fetchProgress() {
             try {
-                const response = await fetch('http://localhost:3000/progress', {
+                const response = await fetch(`${API_URL}/progress`, {
                     method: 'GET',
                     credentials: 'include'
                 });

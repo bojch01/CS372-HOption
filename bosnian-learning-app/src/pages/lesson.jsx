@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-
+import { API_URL } from '../config';
 import lessons from '../data/lessons';
 import vocabulary from '../data/vocab';
 
@@ -22,7 +22,7 @@ function Lesson() {
         async function recordWord() {
             try {
                 const response = await fetch(
-                    'http://localhost:3000/progress/viewed-word',
+                    `${API_URL}/progress/viewed-word`,
                     {
                         method: 'POST',
                         headers: {

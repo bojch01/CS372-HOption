@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { BookOpen } from 'lucide-react';
+import { API_URL } from '../config';
 
 function Navigation() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -16,7 +17,7 @@ function Navigation() {
 
         try {
             const response = await fetch(
-                'http://localhost:3000/auth/logout',
+                `${API_URL}/auth/logout`,
                 {
                     method: 'POST',
                     credentials: 'include'

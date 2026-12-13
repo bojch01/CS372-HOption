@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BookOpen, UserPlus, ArrowRight } from 'lucide-react';
 import './auth.css'; 
+import { API_URL } from './config';
 
 function Register() {
     const [formData, setFormData] = useState({
@@ -27,7 +28,7 @@ function Register() {
 
         try {
             const response = await fetch(
-                'http://localhost:3000/auth/register',
+                `${API_URL}/auth/register`,
                 {
                     method: 'POST',
                     headers: {

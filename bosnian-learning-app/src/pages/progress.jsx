@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import lessons from '../data/lessons';
 import './progress.css';
+import { API_URL } from '../config';
 
 function Progress() {
     const [progress, setProgress] = useState([]);
@@ -13,7 +14,7 @@ function Progress() {
     useEffect(() => {
         async function fetchProgress() {
             try {
-                const response = await fetch('http://localhost:3000/progress', {
+                const response = await fetch(`${API_URL}/progress`, {
                     method: 'GET',
                     credentials: 'include'
                 });
@@ -29,7 +30,7 @@ function Progress() {
                 setProgress(data);
 
                 const wordsResponse = await fetch(
-                    'http://localhost:3000/progress/viewed-words',
+                    `${API_URL}/progress/viewed-words`,
                     {
                         method: 'GET',
                         credentials: 'include'

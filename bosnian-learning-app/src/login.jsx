@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BookOpen, User, ArrowRight } from 'lucide-react';
 import './auth.css'; // or paste auth.css into your main CSS file
+import { API_URL } from './config';
 
 function Login() {
     const [formData, setFormData] = useState({
@@ -27,7 +28,7 @@ function Login() {
 
         try {
             const response = await fetch(
-                'http://localhost:3000/auth/login',
+                `${API_URL}/auth/login`, 
                 {
                     method: 'POST',
                     headers: {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-
+import { API_URL } from '../config';
 import lessons from '../data/lessons';
 import quizQuestions from '../data/quizQuestions';
 
@@ -45,7 +45,7 @@ function Quiz() {
                 setSaveError('');
 
                 try {
-                    const response = await fetch('http://localhost:3000/progress', {
+                    const response = await fetch(`${API_URL}/progress`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json'
