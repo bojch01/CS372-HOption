@@ -1,0 +1,66 @@
+
+.progress-page {
+    max-width: 1280px;
+    padding: 40px 4% 60px;
+}
+
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 22px 24px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #2347cf, #4f76f2);
+    color: white;
+    box-shadow: 0 6px 18px rgba(35, 71, 207, 0.15);
+}
+
+.stat-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: white;
+    opacity: 0.9;
+}
+
+.stat-value {
+    margin: 10px 0 4px;
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: white;
+}
+
+.stat-note {
+    font-size: 0.9rem;
+    color: #e8eefc;
+}
+
+.stat-bar {
+    margin-top: auto;
+    padding-top: 0;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.stat-note + .stat-bar {
+    margin-top: 16px;
+}
+
+.stat-bar .progress-fill {
+    background: white;
+}
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
